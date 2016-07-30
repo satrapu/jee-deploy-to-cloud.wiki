@@ -4,8 +4,8 @@ This wiki presents the steps one would need to follow in order to deploy a JEE w
 
 Supported Cloud Providers
 --
-* [Heroku](../Heroku)
-* [OpenShift](../OpenShift)
+* [[Heroku|Heroku]]
+* [[OpenShift|OpenShift]]
 
 Planned Cloud Providers
 --
