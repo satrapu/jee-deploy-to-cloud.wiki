@@ -1,0 +1,1 @@
+This wiki section contains all those cloud platforms for which there is a wiki page documenting the steps one would need to follow in order to have the sample JEE web application running on them.
