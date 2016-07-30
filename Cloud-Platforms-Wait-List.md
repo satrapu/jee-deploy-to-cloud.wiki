@@ -1,5 +1,3 @@
-Cloud Platforms Wait List
---
 This wiki section contains all those cloud platforms which I may choose as targets for running the sample web application.
 
 Wait List:
