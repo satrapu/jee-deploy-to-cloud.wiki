@@ -2,5 +2,4 @@
 2. [[Supported Cloud Platforms|Supported-Cloud-Platforms]]
     3. [[Heroku|Heroku]]
     4. [[OpenShift|OpenShift]]
-5. [[Pending Cloud Platforms|Pending-Cloud-Platforms]]
-    6. [[IBM Bluemix|IbmBluemix]]
+5. [[Cloud Platform Wait List|Cloud-Platform-Wait-List]]
