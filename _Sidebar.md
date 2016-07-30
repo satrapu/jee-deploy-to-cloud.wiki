@@ -1,6 +1,6 @@
 1. [[Home|Home]]
-2. [[Supported Cloud Providers|SupportedCloudProviders]]
+2. [[Supported Cloud Platforms|Supported-Cloud-Platforms]]
     3. [[Heroku|Heroku]]
     4. [[OpenShift|OpenShift]]
-5. [[Pending Cloud Providers|PendingCloudProviders]]
+5. [[Pending Cloud Platforms|Pending-Cloud-Platforms]]
     6. [[IBM Bluemix|IbmBluemix]]
