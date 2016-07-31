@@ -4,18 +4,38 @@ There are several JEE servers which provide an "embedded" mode, like: [GlassFish
 Another way of providing such a JAR is using [WildFly Swarm](http://wildfly-swarm.io/), a free open-source tool, which allows packing the JEE application and only the needed JEE APIs (CDI, EJB, JPA, JSF, etc.) - thus the term **"just enough app server"**.  
 Antonio Goncalves has a very nice presentation regarding this term: [Just Enough App Server with WildFly Swarm](https://antoniogoncalves.org/2016/07/13/just-enough-app-server-with-wildfly-swarm/).
 
-Below you may find the steps needed to run the sample application on Heroku:  
-+ Heroku
+Below you may find the steps needed to run the sample application on Heroku packed as a WildFly Swarm uberjar:  
++ On Heroku cloud platform
     + Create an account
+        + Heroku offers [several plans](https://www.heroku.com/pricing), among which there is the free one, with just enough resources to run a Java process starting a WildFly Swarm instance
     + Create an application
     + Add Java buildpack
-    + Setup Maven build
+        + Since Heroku needs to start a Java process, add a [Java buildpack](https://elements.heroku.com/buildpacks/heroku/heroku-buildpack-java) to the new application
+    + Add the following [Config Vars](https://devcenter.heroku.com/articles/config-vars):
+        + MAVEN_CUSTOM_GOALS = **package** (the build will invoke the "package" Maven goal, i.e. will generate the **-swarm.jar** file)
+        + MAVEN_CUSTOM_OPTS = **-Pheroku** (the build will use the "heroku" Maven profile)
+        + MAVEN_JAVA_OPTS (optional config var, used for customizing the behavior of the Java process hosting the Maven build)
     + Add a PostgreSQL database
-+ Local Machine
++ On your local machine
     + Install Heroku Toolbelt
     + Add **system.properties** file
     + Add **Procfile** file
     + Setup WildFly Swarm
-    + Add Heroku Git repository as a remote
-    + Perform Git deploy
+    + Perform Git deploy - Heroku supports [different deployment models](https://devcenter.heroku.com/categories/deployment), but (for now) this wiki page will document [git deployment model](https://devcenter.heroku.com/articles/git)
+        + Navigate to the root of the Git repository containing the source code:
+        ````
+        cd <PATH_TO_LOCAL_GIT_REPOSITORY>
+        ````
+        + Add Heroku Git repository as a remote to the local one:
+        ````
+        heroku git:remote -a <HEROKU_APPLICATION_NAME>
+        ````
+        + Trigger Heroku Git deploy:
+        ````
+        git push heroku <LOCAL_GIT_BRANCH_NAME>
+        ````
+    + Monitor Heroku application (tail of the last 100 lines):
+    ````
+    heroku logs -a <HEROKU_APPLICATION_NAME> -t -n 100
+    ````
 
