@@ -1,4 +1,5 @@
-This wiki section contains all those cloud platforms which I may choose as targets for running the sample web application at some point in the future.
+This wiki section contains all those cloud platforms which I may choose as targets for running the sample JEE web application at some point in the future.
+The main selection criteria is whether the platform offers a free plan with enough resources to run a JEE web application.
 
 Wait List:
 --
