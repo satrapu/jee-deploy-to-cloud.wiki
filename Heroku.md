@@ -9,6 +9,7 @@ Below you may find the steps needed to run the sample application on Heroku pack
     + Create an account
         + Heroku offers [several plans](https://www.heroku.com/pricing), among which there is the free one, with just enough resources to run a Java process starting a WildFly Swarm instance
     + Create an application
+        + TBD
     + Add Java buildpack
         + Since Heroku needs to start a Java process, add a [Java buildpack](https://elements.heroku.com/buildpacks/heroku/heroku-buildpack-java) to the new application
     + Add the following [Config Vars](https://devcenter.heroku.com/articles/config-vars):
@@ -16,11 +17,17 @@ Below you may find the steps needed to run the sample application on Heroku pack
         + MAVEN_CUSTOM_OPTS = **-Pheroku** (the build will use the "heroku" Maven profile)
         + MAVEN_JAVA_OPTS (optional config var, used for customizing the behavior of the Java process hosting the Maven build)
     + Add a PostgreSQL database
+        + TBD
 + On your local machine
-    + Install Heroku Toolbelt
+    + Install [Heroku Toolbelt](https://toolbelt.heroku.com/)
+       + This tool is needed in order to interact with a remote Heroku account and its assets (dynos, databases, etc.)
+       + More information regarding this tool is available [here](https://devcenter.heroku.com/categories/command-line)
     + Add **system.properties** file
+        + TBD
     + Add **Procfile** file
+        + TBD
     + Setup WildFly Swarm
+        + TBD
     + Perform Git deploy - Heroku supports [different deployment models](https://devcenter.heroku.com/categories/deployment), but (for now) this wiki page will document [git deployment model](https://devcenter.heroku.com/articles/git)
         + Navigate to the root of the Git repository containing the source code:
         ````
