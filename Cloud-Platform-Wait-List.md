@@ -1,4 +1,4 @@
-This wiki section contains all those cloud platforms which I may choose as targets for running the sample web application.
+This wiki section contains all those cloud platforms which I may choose as targets for running the sample web application at some point in the future.
 
 Wait List:
 --
