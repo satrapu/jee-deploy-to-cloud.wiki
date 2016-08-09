@@ -4,6 +4,8 @@ There are several JEE servers which provide an "embedded" mode, like: [GlassFish
 Another way of providing such a JAR is using [WildFly Swarm](http://wildfly-swarm.io/), a free open-source tool, which allows packaging the JEE application and only the needed JEE APIs (CDI, EJB, JPA, JSF, etc.) implementations - thus the term **"just enough app server"**.  
 Antonio Goncalves has a very nice presentation regarding this term: [Just Enough App Server with WildFly Swarm](https://antoniogoncalves.org/2016/07/13/just-enough-app-server-with-wildfly-swarm/).
 
+Heroku documentation can be found [here](https://devcenter.heroku.com/).
+
 Below you may find the steps needed to run the sample application on Heroku packed as a WildFly Swarm uberjar:  
 + On Heroku cloud platform
     + Create an account
