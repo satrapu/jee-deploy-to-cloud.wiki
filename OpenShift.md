@@ -7,4 +7,6 @@ The official documentation for OpenShift v2 can be found [here](https://develope
 
 Below you may find the steps needed to run the sample application on OpenShift packaged as a WAR: 
 + On OpenShift cloud platform 
+TBD
 + On local machine
+TBD
