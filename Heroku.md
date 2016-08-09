@@ -41,8 +41,13 @@ Below you may find the steps needed to run the sample application on Heroku pack
         ````
         git push heroku <LOCAL_GIT_BRANCH_NAME>
         ````
-    + Monitor Heroku application (tail of the last 100 lines):
+    + Monitor Heroku [logs](https://devcenter.heroku.com/articles/logging) (tail of the last 100 lines):
     ````
     heroku logs -a <HEROKU_APPLICATION_NAME> -t -n 100
     ````
+    + Run Heroku application [on local machine](https://devcenter.heroku.com/articles/heroku-local):
+    ````
+    heroku local -e <PATH_TO_ENVIRONMENT_FILE> -f <PATH_TO_PROCFILE_FILE> 
+    ````
+    The **-e** argument value represents the path to a file supposed to contain the system environment properties (i.e. DATABASE_URL); the **-f** argument value represents the path to a file supposed to contain Heroku worker definitions (i.e. web).
 
