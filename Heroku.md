@@ -44,7 +44,9 @@ Below you may find the steps needed to run the sample application on Heroku pack
             + datasources - needed for deploying a datasource pointing to the Heroku managed PostgreSQL database
             + ejb - provides the PersistenceService stateless EJB
             + jpa-postgresql - provides a JPA provider able to communicate with a PostgreSQL database
-        + Configure the WildFly Swarm bootstrapper class which will deploy the datasource and the JEE application
+        + Configure the WildFly Swarm [bootstrapper class](https://github.com/satrapu/jee-deploy-to-cloud/blob/master/src/main/java/ro/satrapu/jeedeploytocloud/WildFlySwarmBoostrapper.java) which will deploy the datasource and the JEE application.  
+          This class expects to find a **DATABASE_URL** system environment variable which points to a Heroku managed PostgreSQL database, as documented [here](https://devcenter.heroku.com/articles/heroku-postgresql#jdbc).  
+          One can connect to this remote database from the local machineby specifying the **sslmode=require** parameter inside the JDBC URL.
     + Perform Git deploy - Heroku supports [different deployment models](https://devcenter.heroku.com/categories/deployment), but (for now) this wiki page will document [git deployment model](https://devcenter.heroku.com/articles/git)
         + Navigate to the root of the Git repository containing the source code:
         ````
