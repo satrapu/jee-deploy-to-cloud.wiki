@@ -18,7 +18,7 @@ Below you may find the steps needed to run the sample application on Heroku pack
         + MAVEN_CUSTOM_OPTS = **-Pheroku** (the build will use the "heroku" Maven profile)
         + MAVEN_JAVA_OPTS (optional config var, used for customizing the behavior of the Java process hosting the Maven build)
     + Add a PostgreSQL database
-        + Pick the **Hobby Dev - Free** plan which is granted 10k rows
+        + Pick the **Hobby Dev - Free** plan which is comes with 10k rows
 + On your local machine
     + Install [Heroku Toolbelt](https://toolbelt.heroku.com/)
        + This tool is needed in order to interact with a remote Heroku account and its assets (dynos, databases, etc.)
@@ -35,7 +35,8 @@ Below you may find the steps needed to run the sample application on Heroku pack
         web: java -jar target/jee-deploy-to-cloud-swarm.jar -Dswarm.http.port=$PORT
         ````
         The **web** keyword represents a web worker definition which will start a JAR file and will pass as system property the PORT variable; if the web worker is not using this port in 90 seconds, Heroku will kill the worker.  
-        More information regarding the Procfile can be found [here](https://devcenter.heroku.com/articles/procfile).
+        More information regarding the Procfile can be found [here](https://devcenter.heroku.com/articles/procfile).  
+        The **-Dswarm.http.port** system property represents the port used by WildFly Swarm for listening to HTTP requests.
     + Setup WildFly Swarm
         + This setup is done via the **heroku** Maven profile
         + Add only the needed fractions: 
