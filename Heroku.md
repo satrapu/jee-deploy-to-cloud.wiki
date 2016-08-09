@@ -9,7 +9,8 @@ Below you may find the steps needed to run the sample application on Heroku pack
     + Create an account
         + Heroku offers [several plans](https://www.heroku.com/pricing), among which there is the free one, with just enough resources to run a Java process starting a WildFly Swarm instance
     + Create an application
-        + TBD
+        + Provide a name
+        + Select a runtime
     + Add Java buildpack
         + Since Heroku needs to start a Java process, add a [Java buildpack](https://elements.heroku.com/buildpacks/heroku/heroku-buildpack-java) to the new application
     + Add the following [Config Vars](https://devcenter.heroku.com/articles/config-vars):
@@ -17,17 +18,32 @@ Below you may find the steps needed to run the sample application on Heroku pack
         + MAVEN_CUSTOM_OPTS = **-Pheroku** (the build will use the "heroku" Maven profile)
         + MAVEN_JAVA_OPTS (optional config var, used for customizing the behavior of the Java process hosting the Maven build)
     + Add a PostgreSQL database
-        + TBD
+        + Pick the **Hobby Dev - Free** plan which is granted 10k rows
 + On your local machine
     + Install [Heroku Toolbelt](https://toolbelt.heroku.com/)
        + This tool is needed in order to interact with a remote Heroku account and its assets (dynos, databases, etc.)
        + More information regarding this tool is available [here](https://devcenter.heroku.com/categories/command-line)
-    + Add **system.properties** file
-        + TBD
-    + Add **Procfile** file
-        + TBD
+    + Add [**system.properties**](https://github.com/satrapu/jee-deploy-to-cloud/blob/master/system.properties) file
+        + This file should contain the JDK and Maven versions to use:
+        ````
+        java.runtime.version=1.8
+        maven.version=3.3.9
+        ````
+    + Add [**Procfile**](https://github.com/satrapu/jee-deploy-to-cloud/blob/master/Procfile) file
+        + This file should contain the Heroku worker definitions:
+        ````
+        web: java -jar target/jee-deploy-to-cloud-swarm.jar -Dswarm.http.port=$PORT
+        ````
+        The **web** keyword represents a web worker definition which will start a JAR file and will pass as system property the PORT variable; if the web worker is not using this port in 90 seconds, Heroku will kill the worker.  
+        More information regarding the Procfile can be found [here](https://devcenter.heroku.com/articles/procfile).
     + Setup WildFly Swarm
-        + TBD
+        + This setup is done via the **heroku** Maven profile
+        + Add only the needed fractions: 
+            + cdi - injects dependencies via @Inject
+            + datasources - needed for deploying a datasource pointing to the Heroku managed PostgreSQL database
+            + ejb - provides the PersistenceService stateless EJB
+            + jpa-postgresql - provides a JPA provider able to communicate with a PostgreSQL database
+        + Configure the WildFly Swarm bootstrapper class which will deploy the datasource and the JEE application
     + Perform Git deploy - Heroku supports [different deployment models](https://devcenter.heroku.com/categories/deployment), but (for now) this wiki page will document [git deployment model](https://devcenter.heroku.com/articles/git)
         + Navigate to the root of the Git repository containing the source code:
         ````
