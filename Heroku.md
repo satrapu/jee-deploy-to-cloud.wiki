@@ -20,7 +20,7 @@ Below you may find the steps needed to run the sample application on Heroku pack
         + MAVEN_CUSTOM_OPTS = **-Pheroku** (the build will use the "heroku" Maven profile)
         + MAVEN_JAVA_OPTS (optional config var, used for customizing the behavior of the Java process hosting the Maven build)
     + Add a PostgreSQL database
-        + Pick the **Hobby Dev - Free** plan which is comes with 10k rows
+        + Pick the **Hobby Dev - Free** plan which comes with a 10k rows free quota
 + On your local machine
     + Install [Heroku Toolbelt](https://toolbelt.heroku.com/)
        + This tool is needed in order to interact with a remote Heroku account and its assets (dynos, databases, etc.)
