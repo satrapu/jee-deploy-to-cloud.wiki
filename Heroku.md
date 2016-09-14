@@ -6,7 +6,7 @@ Antonio Goncalves has a very nice presentation regarding this term: [Just Enough
 
 Heroku documentation can be found [here](https://devcenter.heroku.com/).
 
-Below you may find the steps needed to run the sample application on Heroku packed as a WildFly Swarm uberjar:  
+Below you may find the steps needed to run the sample application on Heroku packaged as a WildFly Swarm uberjar:  
 + On Heroku cloud platform
     + Create an account
         + Heroku offers [several plans](https://www.heroku.com/pricing), among which there is the free one, with just enough resources to run a Java process starting a WildFly Swarm instance
