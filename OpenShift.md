@@ -1,6 +1,6 @@
 [OpenShift](https://www.openshift.com) is a cloud platform which natively supports JEE applications by providing several runtimes like: JBoss AS, Wildfly and even JBoss EAP.  
 Currently, there are 2 versions: 
-+ v2 - the current one and the one covered by this wiki page
++ v2 - the current one and the one (to be) covered by this wiki page
 + v3 - the next version, currently in beta, based on Docker
 
 The official documentation for OpenShift v2 can be found [here](https://developers.openshift.com/).
