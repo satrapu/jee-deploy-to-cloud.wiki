@@ -15,10 +15,11 @@ Below you may find the steps needed to run the sample application on Heroku pack
         + Select a runtime
     + Add Java buildpack
         + Since Heroku needs to start a Java process, add a [Java buildpack](https://elements.heroku.com/buildpacks/heroku/heroku-buildpack-java) to the new application
-    + Add the following [Config Vars](https://devcenter.heroku.com/articles/config-vars):
+    + Add the following Maven related [Config Vars](https://github.com/heroku/heroku-buildpack-java#customize-maven):
         + MAVEN_CUSTOM_GOALS = **package** (the build will invoke the "package" Maven goal, i.e. will generate the **-swarm.jar** file)
         + MAVEN_CUSTOM_OPTS = **-Pheroku** (the build will use the "heroku" Maven profile)
         + MAVEN_JAVA_OPTS (optional config var, used for customizing the behavior of the Java process hosting the Maven build)
+        More information regarding Heroku config vars can be found [here](https://devcenter.heroku.com/articles/config-vars).
     + Add a PostgreSQL database
         + Pick the **Hobby Dev - Free** plan which comes with a 10k rows free quota
 + On your local machine
